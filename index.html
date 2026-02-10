@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مُـتـمّـم</title>
+    
+    <link rel="icon" type="image/png" href="https://img.icons8.com/glow/512/m.png">
+    <link rel="apple-touch-icon" href="https://img.icons8.com/glow/512/m.png">
+    
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#ff85a2">
+
+    <style>
+        :root { --pink: #ff85a2; --bg: #fff0f3; --dark: #c9184a; }
+        body { font-family: sans-serif; background: var(--bg); margin: 0; text-align: center; color: #333; }
+        header { background: var(--pink); color: white; padding: 30px; font-size: 28px; border-radius: 0 0 40px 40px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .card { background: white; margin: 20px; padding: 25px; border-radius: 30px; box-shadow: 0 10px 20px rgba(0,0,0,0.05); text-align: right; }
+        .btn { background: linear-gradient(135deg, #ffb3c1, #ff85a2); border: none; padding: 15px; border-radius: 20px; color: white; font-weight: bold; width: 100%; cursor: pointer; }
+        #timer-box { background: var(--dark); color: white; padding: 12px; display: none; font-weight: bold; position: sticky; top: 0; z-index: 100; }
+    </style>
+</head>
+<body>
+
+<div id="timer-box">متبقي: 00:00</div>
+<header>🌸 تطبيق مُـتـمّـم</header>
+
+<div class="card">
+    <h2>🍯 ماسك النضارة</h2>
+    <p>عسل وزبادي - مدة الجلسة 15 دقيقة.</p>
+    <button class="btn" onclick="startT(15)">ابدئي الآن</button>
+</div>
+
+<div class="card">
+    <h2>🧊 مساج الثلج</h2>
+    <p>لشد البشرة - مدة الجلسة 5 دقائق.</p>
+    <button class="btn" onclick="startT(5)">ابدئي الآن</button>
+</div>
+
+<script>
+    let timer;
+    function startT(m) {
+        clearInterval(timer);
+        let s = m * 60;
+        document.getElementById('timer-box').style.display = "block";
+        timer = setInterval(() => {
+            let mins = Math.floor(s / 60);
+            let secs = s % 60;
+            document.getElementById('timer-box').innerText = `متبقي: ${mins}:${secs < 10 ? '0' : ''}${secs}`;
+            if (s <= 0) { clearInterval(timer); alert("انتهى الوقت! ✨"); }
+            s--;
+        }, 1000);
+    }
+</script>
+</body>
+</html>
